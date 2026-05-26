@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gcloud auth *)",
+      "Bash(firebase projects:list)",
+      "Bash(gcloud config *)",
+      "Bash(gcloud firestore *)",
+      "Bash(gsutil ls *)",
+      "Bash(gcloud services *)",
+      "Bash(gsutil iam *)"
+    ]
+  }
+}
