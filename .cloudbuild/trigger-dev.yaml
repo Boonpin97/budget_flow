@@ -4,8 +4,4 @@ repositoryEventConfig:
   repository: projects/expense-flow-123/locations/asia-southeast3/connections/budget-flow-connection/repositories/budget-flow-repo
   push:
     branch: ^development$
-filename: cloudbuild.yaml
-substitutions:
-  _SERVICE_NAME: expense-flow-dev
-  _FIRESTORE_DATABASE: developer
-  _DEV_MODE: "true"
+filename: cloudbuild-dev.yaml

@@ -41,7 +41,19 @@
       "Bash(curl -s -X POST https://cloudbuild.googleapis.com/v1/projects/expense-flow-123/locations/us-central1/triggers -H 'Authorization: Bearer __TRACKED_VAR__' -H 'Content-Type: application/json' -d '{ *)",
       "Bash(curl -s -X POST https://cloudbuild.googleapis.com/v1/projects/budget-bot-123/triggers -H 'Authorization: Bearer __TRACKED_VAR__' -H 'Content-Type: application/json' -d '{ *)",
       "Bash(gcloud run services list *)",
-      "Bash(gcloud run *)"
+      "Bash(gcloud run *)",
+      "Bash(gcloud secrets list *)",
+      "Bash(gcloud secrets versions access *)",
+      "Bash(python *)",
+      "Bash(gcloud secrets *)",
+      "Bash(firebase hosting:sites:list *)",
+      "Bash(firebase hosting:sites:create *)",
+      "Bash(firebase target:apply *)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(firebase deploy *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
     ]
   }
 }

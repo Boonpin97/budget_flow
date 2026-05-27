@@ -26,7 +26,8 @@ steps:
       - '--platform=managed'
       - '--image=asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
       - '--region=asia-southeast3'
-      - '--set-env-vars=FIRESTORE_DATABASE=$_FIRESTORE_DATABASE,FIRESTORE_PROJECT_ID=$PROJECT_ID,DEV_MODE=$_DEV_MODE'
+      - '--set-env-vars=FIRESTORE_DATABASE=$_FIRESTORE_DATABASE,FIRESTORE_PROJECT_ID=$PROJECT_ID,DEV_MODE=$_DEV_MODE,CLOUD_RUN_URL=$_CLOUD_RUN_URL,DASHBOARD_WEB_URL=$_DASHBOARD_WEB_URL'
+      - '--set-secrets=TELEGRAM_BOT_TOKEN=telegram-bot-token-prod:latest,TELEGRAM_WEBHOOK_SECRET=telegram-webhook-secret-prod:latest,SCHEDULER_SECRET=scheduler-secret:latest'
       - '--allow-unauthenticated'
       - '--quiet'
 
@@ -37,6 +38,8 @@ substitutions:
   _SERVICE_NAME: expense-flow
   _FIRESTORE_DATABASE: (default)
   _DEV_MODE: 'false'
+  _CLOUD_RUN_URL: https://expense-flow-kbj5cvvdeq-eu.a.run.app
+  _DASHBOARD_WEB_URL: https://expense-flow-123.web.app
 
 options:
   logging: CLOUD_LOGGING_ONLY

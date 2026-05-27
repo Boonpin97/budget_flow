@@ -12,6 +12,16 @@
           "budget-bot-123-dev"
         ]
       }
+    },
+    "expense-flow-123": {
+      "hosting": {
+        "prod": [
+          "expense-flow-123"
+        ],
+        "dev": [
+          "expense-flow-123-dev"
+        ]
+      }
     }
   },
   "etags": {}

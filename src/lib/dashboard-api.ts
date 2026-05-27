@@ -53,8 +53,8 @@ export class DashboardApiError extends Error {
   }
 }
 
-const PROD_API_BASE_URL = "https://finance-bot-318969558548.asia-southeast3.run.app";
-const DEV_API_BASE_URL = "https://finance-bot-dev-318969558548.asia-southeast3.run.app";
+const PROD_API_BASE_URL = "https://expense-flow-kbj5cvvdeq-eu.a.run.app";
+const DEV_API_BASE_URL = "https://expense-flow-dev-kbj5cvvdeq-eu.a.run.app";
 const SESSION_STORAGE_KEY = "dashboard_session_token";
 
 function readStoredSessionToken() {
@@ -92,6 +92,8 @@ export function getDashboardApiBaseUrl() {
       host === "budget-bot-123-dev.firebaseapp.com" ||
       host === "budget-flow-123-dev.web.app" ||
       host === "budget-flow-123-dev.firebaseapp.com" ||
+      host === "expense-flow-123-dev.web.app" ||
+      host === "expense-flow-123-dev.firebaseapp.com" ||
       host.startsWith("localhost") ||
       host.startsWith("127.0.0.1")
     ) {
