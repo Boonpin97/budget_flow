@@ -27,6 +27,7 @@ steps:
       - '--image=asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
       - '--region=asia-southeast3'
       - '--set-env-vars=FIRESTORE_DATABASE=$_FIRESTORE_DATABASE,FIRESTORE_PROJECT_ID=$PROJECT_ID,DEV_MODE=$_DEV_MODE'
+      - '--allow-unauthenticated'
       - '--quiet'
 
 images:
