@@ -1,0 +1,14 @@
+name: deploy-prod-main
+description: Build and deploy to Cloud Run service expense-flow on push to main
+github:
+  owner: Boonpin97
+  name: budget_flow
+  push:
+    branch: ^main$
+filename: cloudbuild.yaml
+substitutions:
+  _SERVICE_NAME: expense-flow
+  _FIRESTORE_DATABASE: (default)
+  _DEV_MODE: "false"
+serviceAccount: projects/expense-flow-123/serviceAccounts/35729430157-compute@developer.gserviceaccount.com
+includeBuildLogs: INCLUDE_BUILD_LOGS_WITH_STATUS

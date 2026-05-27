@@ -1,0 +1,42 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Build
+    args:
+      - 'build'
+      - '--no-cache'
+      - '-t'
+      - 'asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
+      - 'finance-bot'
+      - '-f'
+      - 'finance-bot/Dockerfile'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: Push
+    args:
+      - 'push'
+      - 'asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    id: Deploy
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - '$_SERVICE_NAME'
+      - '--platform=managed'
+      - '--image=asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
+      - '--region=asia-southeast3'
+      - '--set-env-vars=FIRESTORE_DATABASE=$_FIRESTORE_DATABASE,FIRESTORE_PROJECT_ID=$PROJECT_ID,DEV_MODE=$_DEV_MODE'
+      - '--quiet'
+
+images:
+  - 'asia-southeast3-docker.pkg.dev/$PROJECT_ID/expense-flow-images/$_SERVICE_NAME:$COMMIT_SHA'
+
+substitutions:
+  _SERVICE_NAME: expense-flow
+  _FIRESTORE_DATABASE: (default)
+  _DEV_MODE: 'false'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  substitutionOption: ALLOW_LOOSE

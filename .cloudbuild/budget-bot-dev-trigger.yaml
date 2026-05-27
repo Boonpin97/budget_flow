@@ -1,0 +1,71 @@
+build:
+  images:
+  - $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+  options:
+    logging: CLOUD_LOGGING_ONLY
+    substitutionOption: ALLOW_LOOSE
+  steps:
+  - args:
+    - build
+    - --no-cache
+    - -t
+    - $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+    - finance-bot
+    - -f
+    - finance-bot/Dockerfile
+    id: Build
+    name: gcr.io/cloud-builders/docker
+  - args:
+    - push
+    - $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+    id: Push
+    name: gcr.io/cloud-builders/docker
+  - args:
+    - run
+    - services
+    - update
+    - $_SERVICE_NAME
+    - --platform=managed
+    - --image=$_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+    - --labels=managed-by=gcp-cloud-build-deploy-cloud-run,commit-sha=$COMMIT_SHA,gcb-build-id=$BUILD_ID,gcb-trigger-id=$_TRIGGER_ID
+    - --region=$_DEPLOY_REGION
+    - --quiet
+    entrypoint: gcloud
+    id: Deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+  substitutions:
+    _AR_HOSTNAME: asia-southeast3-docker.pkg.dev
+    _AR_PROJECT_ID: budget-bot-123
+    _AR_REPOSITORY: cloud-run-source-deploy
+    _DEPLOY_REGION: asia-southeast3
+    _PLATFORM: managed
+    _SERVICE_NAME: finance-bot-dev
+    _TRIGGER_ID: f22ae352-96aa-41f9-8789-23c7a42826a0
+  tags:
+  - gcp-cloud-build-deploy-cloud-run
+  - gcp-cloud-build-deploy-cloud-run-managed
+  - finance-bot-dev
+createTime: '2026-04-11T09:41:06.528044776Z'
+description: Build and deploy to Cloud Run service finance-bot-dev on push to "^development$"
+github:
+  name: expense_tracker
+  owner: Boonpin97
+  push:
+    branch: ^development$
+id: f22ae352-96aa-41f9-8789-23c7a42826a0
+includeBuildLogs: INCLUDE_BUILD_LOGS_WITH_STATUS
+name: rmgpgab-finance-bot-dev-asia-southeast1-Boonpin97-expense-trrhy
+resourceName: projects/budget-bot-123/locations/global/triggers/f22ae352-96aa-41f9-8789-23c7a42826a0
+serviceAccount: projects/budget-bot-123/serviceAccounts/318969558548-compute@developer.gserviceaccount.com
+substitutions:
+  _AR_HOSTNAME: asia-southeast3-docker.pkg.dev
+  _AR_PROJECT_ID: budget-bot-123
+  _AR_REPOSITORY: cloud-run-source-deploy
+  _DEPLOY_REGION: asia-southeast3
+  _PLATFORM: managed
+  _SERVICE_NAME: finance-bot-dev
+  _TRIGGER_ID: f22ae352-96aa-41f9-8789-23c7a42826a0
+tags:
+- gcp-cloud-build-deploy-cloud-run
+- gcp-cloud-build-deploy-cloud-run-managed
+- finance-bot-dev
